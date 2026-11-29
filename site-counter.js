@@ -5,6 +5,11 @@
     if (status) status.textContent = '本地预览不计数，请在正式网站查看。';
     return;
   }
+  // The report owner can exclude this browser without collecting IP addresses.
+  try {
+    if (/^\/visitors-f18c6d90(?:\/|$)/.test(location.pathname)) localStorage.setItem('lawrence-owner-exclude', 'true');
+    if (localStorage.getItem('lawrence-owner-exclude') === 'true') return;
+  } catch (_) {}
   // Keep the original counter alongside GoatCounter for comparison.
   var legacy = document.createElement('script');
   legacy.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
@@ -80,7 +85,7 @@
       deviceModel = label;
       send({path: 'lrmodel:' + label, title: label, event: true, no_session: true});
     }
-    if (location.pathname === '/') section('/');
+    section(location.pathname);
     var originalPushState = history.pushState;
     history.pushState = function () {
       var previousPath = location.pathname;
