@@ -29,7 +29,7 @@
   }
   if (document.querySelector('script[data-lawrence-counter]')) return;
   // One path for the whole site: browsing multiple pages does not multiply visits.
-  window.goatcounter = {path: '/', title: 'Lawrence River'};
+  window.goatcounter = {path: '/visitor-arrivals-v2', title: 'Lawrence River'};
   var script = document.createElement('script');
   script.src = 'https://gc.zgo.at/count.js';
   script.setAttribute('data-goatcounter', endpoint + '/count');
